@@ -28,7 +28,7 @@ const halls = [
   ]},
   {id:"music",name:"Музыкалық мұра",intro:"Домбыра үні, күй және қуыршақ өнері.",alt:"Ұзын мойынды екі ішекті домбыраның көркем бейнесі",topics:[
     {name:"Домбыра күйі",text:"Домбыраның қос ішегімен күйші оқиғаны, көңіл күйді, табиғат көрінісін жеткізеді. Күйді тыңдағанда қағыстың қалай құбылатынын байқауға болады. Қазақтың дәстүрлі домбыра күйі 2014 жылы ЮНЕСКО тізіміне енді.",look:"ЮНЕСКО парағындағы бейнежазбадан күйшінің екі қолын бақылаңыз. Бірі ішектерді қағып, екіншісі пернелерді басқанда әуен қалай өзгереді?",source:"ЮНЕСКО · Қазақтың дәстүрлі домбыра күйі",url:"https://ich.unesco.org/en/RL/kazakh-traditional-art-of-dombra-kuy-00996"},
-    {name:"Ортеке",text:"Ортекені орындағанда домбырашының саусағына қуыршақтың жібі байланады. Музыкант ішекті қаққан сайын ағаш теке қозғалып, тұяғымен ырғақ соғады. Осылайша бір орындаушы күйші мен қуыршақ жүргізушінің міндетін қатар атқарады.",look:"ЮНЕСКО бейнежазбасынан қуыршақтың секірген сәтін бақылаңыз. Тұяқтың соққысы күйдің ырғағына қалай қосылады?",source:"ЮНЕСКО · Ортеке өнері",url:"https://ich.unesco.org/en/RL/orteke-traditional-performing-art-in-kazakhstan-dance-puppet-and-music-01878"}
+    {name:"Ортеке",image:"orteke",alt:"Буындары қозғалатын ағаш теке қуыршағы",photo:true,text:"Ортекені орындағанда домбырашының саусағына қуыршақтың жібі байланады. Музыкант ішекті қаққан сайын ағаш теке қозғалып, тұяғымен ырғақ соғады. Осылайша бір орындаушы күйші мен қуыршақ жүргізушінің міндетін қатар атқарады.",look:"ЮНЕСКО бейнежазбасынан қуыршақтың секірген сәтін бақылаңыз. Тұяқтың соққысы күйдің ырғағына қалай қосылады?",source:"ЮНЕСКО · Ортеке өнері",url:"https://ich.unesco.org/en/RL/orteke-traditional-performing-art-in-kazakhstan-dance-puppet-and-music-01878"}
   ]},
   {id:"custom",name:"Салт-дәстүрлер",intro:"Үйлену ғұрпы мен беташар жыры.",alt:"Беташар кезіндегі ақ желекті келіннің көркем бейнесі",topics:[
     {name:"Беташар",text:"Беташарда ақын жыр арқылы келінді күйеуінің туыстарымен таныстырады. Аты аталған адамға келін иіліп сәлем салады. Соңында келіннің бетін ашып, оны әулеттің жаңа мүшесі ретінде қарсы алады.",look:"Ақынның сөзі мен келіннің қимылы қалай байланысатынын байқаңыз. Әр сәлем арқылы жиналған жұрт келінмен жеке танысады.",source:"ЮНЕСКО · Беташар ғұрпы",url:"https://ich.unesco.org/en/RL/betashar-traditional-wedding-ritual-01746"}
@@ -49,7 +49,23 @@ halls[0].intro="Киіз үй, киіз бұйымдар мен құсбегіл
 halls[4].intro="Отбасы ғұрыптары мен дәстүрлі ойындар.";
 const $ = selector=>document.querySelector(selector);
 const exhibit=$("#exhibit"), search=$("#search");
-$("#hall-grid").innerHTML=halls.map(h=>'<button class="hall-card" data-hall="'+h.id+'"><div class="hall-art"><img loading="lazy" src="assets/'+h.id+'.webp" alt="'+h.alt+'"><span class="hall-icon">'+icon(h.id)+'</span></div><div class="hall-copy"><h3>'+h.name+'</h3><p>'+h.intro+'</p></div></button>').join("");
+const objects=halls.flatMap((h,hi)=>h.topics.map((t,ti)=>({h,t,hi,ti})));
+const leadObjects=["Киіз үй","Ортеке","Сәукеле","Білезік"];
+function rank(entry){const n=leadObjects.indexOf(entry.t.name);return n<0?leadObjects.length:n}
+const ordered=objects.slice().sort((a,b)=>rank(a)-rank(b));
+const filters=$(".hall-filters");
+filters.innerHTML=[{id:"all",name:"Барлығы"},...halls].map(h=>'<button type="button" data-filter="'+h.id+'" aria-pressed="false">'+h.name+'</button>').join("");
+function showHall(id){
+  const entries=id==="all"?ordered:objects.filter(e=>e.h.id===id);
+  filters.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===id)));
+  $(".catalog-count").textContent=entries.length+" тақырып";
+  $("#hall-grid").innerHTML=entries.map(({h,t,hi,ti})=>{
+    const src=t.image||h.id;
+    return '<button class="hall-card" data-room="'+hi+'" data-item="'+ti+'"><div class="hall-art"><img loading="lazy" src="assets/'+src+'.webp" alt="'+(t.alt||h.alt)+'"></div><div class="hall-copy"><small>'+h.name+'</small><h3>'+t.name+'</h3></div></button>';
+  }).join("");
+}
+filters.addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(b)showHall(b.dataset.filter)});
+showHall("all");
 let currentHall=0,currentTopic=0;
 function openTopic(hallIndex,topicIndex=0){
   currentHall=hallIndex;currentTopic=topicIndex;
@@ -62,6 +78,7 @@ function openTopic(hallIndex,topicIndex=0){
   const tabs=hall.topics.map((t,i)=>'<button data-topic="'+i+'" aria-pressed="'+(i===topicIndex)+'">'+t.name+'</button>').join("");
   const caption=topic.image?topic.alt:hall.alt;
   $("#exhibit-content").innerHTML='<div class="dialog-top"><span>'+hall.name+'</span><button class="close" data-close aria-label="Залды жабу">'+icon("close")+'</button></div><div class="detail-layout"><figure class="detail-cover"><img src="assets/'+(topic.image||hall.id)+'.webp" alt="'+caption+'"><figcaption>'+caption+' · ЖИ иллюстрациясы</figcaption></figure><article class="detail-copy"><div class="eyebrow"><span class="short-rule"></span>Экспозиция</div><h2 id="exhibit-title" tabindex="-1">'+topic.name+'</h2><p>'+topic.text+'</p><h3>Назар аударыңыз</h3><p>'+topic.look+'</p><a class="source" target="_blank" rel="noopener noreferrer" href="'+topic.url+'">'+topic.source+icon("link")+'</a></article></div><div class="detail-controls"><div class="topic-tabs" role="group" aria-label="Зал тақырыптары">'+(hall.topics.length>1?tabs:"")+'</div><button class="next" data-next>'+(hallIndex===halls.length-1?"Залдарға оралу":"Келесі зал")+'</button></div>';
+  if(topic.photo)exhibit.querySelector("figcaption").textContent=caption+" · Музей жобасына ұсынылған фото";
   if(topic.post){
     const postURL=profile+"p/"+topic.post+"/";
     const credit=document.createElement("a");credit.href=postURL;credit.target="_blank";credit.rel="noopener noreferrer";credit.textContent="@da1a.murasy";
@@ -83,7 +100,7 @@ function openLinkedExhibit(){if(location.hash==="#kiiz-ui")openTopic(0,0)}
 window.addEventListener("hashchange",openLinkedExhibit);
 exhibit.addEventListener("close",clearYurtLink);
 openLinkedExhibit();
-$("#hall-grid").addEventListener("click",event=>{const b=event.target.closest("[data-hall]");if(b)openTopic(halls.findIndex(h=>h.id===b.dataset.hall))});
+$("#hall-grid").addEventListener("click",e=>{const b=e.target.closest("[data-room]");if(b)openTopic(Number(b.dataset.room),Number(b.dataset.item))});
 $(".album-grid").addEventListener("click",event=>{
   const b=event.target.closest("[data-album]");if(!b)return;
   const hi=halls.findIndex(h=>h.topics.some(t=>t.name===b.dataset.album));
@@ -101,18 +118,23 @@ for(const dialog of [search,exhibit])dialog.addEventListener("click",e=>{
   if(e.target.closest("[data-close]"))dialog.close();
   if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}
 });
-const slides=[{image:"hero",name:"Қазақтың киіз үйі",hall:0},{image:"dress",name:"Қалыңдық сәукелесі",hall:1},{image:"music",name:"Домбыра күйі",hall:3}];
+const slides=[
+  {image:"ig-yurt",hi:0,ti:0,description:"Шаңырақтан ошаққа дейін. Үйдің ішін аралап, әр бұйымның орнын үш өлшемді үлгіден көріңіз.",button:"Киіз үйді аралау",credit:"Фото · @da1a.murasy"},
+  {image:"orteke",hi:3,ti:1,description:"Домбырашы ішекті қаққанда ағаш теке қалай билейді? Қуыршақтың аяқтарына назар аударыңыз.",button:"Ортекені көру",credit:"Музей жобасына ұсынылған фото"},
+  {image:"ig-eagle",hi:0,ti:3,description:"Құсбегінің қолына қонған қыран. Қазақтың аңшылық дәстүрін музей альбомындағы фотосуреттен таныңыз.",button:"Фотосуретті көру",credit:"Фото · @da1a.murasy"}
+];
 let activeSlide=0;
-$(".hero-pages").innerHTML=slides.map((s,i)=>'<button aria-label="'+s.name+'" title="'+s.name+'" aria-pressed="'+(i===0)+'" data-slide="'+i+'"></button>').join("");
-$(".hero-pages").addEventListener("click",e=>{
-  const b=e.target.closest("[data-slide]");if(!b)return;
-  activeSlide=Number(b.dataset.slide);const s=slides[activeSlide];
-  const picture=$(".hero-picture");picture.style.backgroundImage='url("assets/'+s.image+'.webp")';
-  picture.classList.toggle("object-slide",activeSlide!==0);
-  $("#feature-name").textContent=s.name;
+$(".hero-pages").innerHTML=slides.map((s,i)=>'<button type="button" data-slide="'+i+'" aria-pressed="'+(i===0)+'">'+halls[s.hi].topics[s.ti].name+'</button>').join("");
+$(".hero-pages").addEventListener("click",event=>{
+  const b=event.target.closest("[data-slide]");if(!b)return;
+  activeSlide=Number(b.dataset.slide);
+  const s=slides[activeSlide], hall=halls[s.hi];
+  $(".hero-picture").style.backgroundImage='url("assets/'+s.image+'.webp")';
+  $("#feature-hall").textContent=hall.name;$("#hero-title").textContent=hall.topics[s.ti].name;
+  $(".hero-description").textContent=s.description;$("#feature-open").textContent=s.button;$("#feature-credit").textContent=s.credit;
   $(".hero-pages").querySelectorAll("button").forEach((btn,i)=>btn.setAttribute("aria-pressed",String(i===activeSlide)));
 });
-$("#feature-open").addEventListener("click",()=>openTopic(slides[activeSlide].hall));
+$("#feature-open").addEventListener("click",()=>{const s=slides[activeSlide];openTopic(s.hi,s.ti)});
 const query=$("#query");
 function renderSearch(){
   const term=query.value.trim().toLocaleLowerCase("kk");
