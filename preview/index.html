@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#20211f">
+  <meta name="description" content="DALA MURASY — қазақ халқының дәстүрлі мәдениетінің электрондық музейі. Бес тақырыптық залды аралап, материалдық және рухани мұрамен танысыңыз.">
+  <title>DALA MURASY — Электрондық музей</title>
+  <link rel="icon" href="assets/brand.webp"><link rel="preload" as="image" href="assets/ig-yurt.webp"><link rel="stylesheet" href="style.css?v=gallery1">
+  <script defer src="museum.js?v=gallery1"></script><script defer src="yurt.js?v=gallery1"></script>
+</head>
+<body>
+<a class="skip" href="#halls">Залдарға өту</a>
+<header class="top" id="top"><div class="bar wrap">
+  <a class="brand" href="#top" aria-label="DALA MURASY — Басты бет"><img src="assets/brand.webp" alt=""><span>DALA MURASY</span></a>
+  <button class="search-trigger" id="open-search"><i data-icon="search"></i><span>Экспонатты іздеу</span></button>
+  <nav aria-label="Негізгі мәзір"><a href="#top" aria-current="location">Басты бет</a><a href="#halls">Музей залдары</a><a href="#about">Музей туралы</a></nav>
+  
+</div></header>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-picture" aria-hidden="true"></div>
+    <div class="hero-body wrap">
+      <div class="feature-hall" id="feature-hall">Дәстүрлі тұрмыс мәдениеті</div>
+      <h1 id="hero-title">Киіз үй</h1>
+      <p class="hero-description">Шаңырақтан ошаққа дейін. Үйдің ішін аралап, әр бұйымның орнын үш өлшемді үлгіден көріңіз.</p>
+      <button class="primary" id="feature-open">Киіз үйді аралау</button>
+    </div>
+    <div class="hero-foot wrap"><div class="hero-pages" role="group" aria-label="Мұқаба тақырыбын таңдау"></div><span class="feature-credit" id="feature-credit">Фото · @da1a.murasy</span></div>
+  </section>
+  <section id="halls" class="collection wrap">
+    <div class="section-lead"><h2>Музей залдары</h2><span class="catalog-count" aria-live="polite"></span></div>
+    <div class="hall-filters" role="group" aria-label="Тақырыптық залды таңдау"></div>
+    <div id="hall-grid" class="hall-grid"></div>
+  </section>
+  <section class="album wrap" aria-labelledby="album-title"><div class="section-lead"><div><div class="eyebrow"><span class="short-rule"></span>@da1a.murasy</div><h2 id="album-title">Музей альбомы</h2></div><a class="source" href="https://www.instagram.com/da1a.murasy/" target="_blank" rel="noopener noreferrer">Instagram парақшасы <i data-icon="link"></i></a></div><div class="album-grid"><button data-album="Құсбегілік"><img src="assets/ig-eagle.webp" loading="lazy" alt="Қолына қыран қондырған құсбегі"><span>Құсбегілік</span></button><button data-album="Текемет"><img src="assets/ig-felt.webp" loading="lazy" alt="Оюлы текемет жайып көрсетілген"><span>Текемет</span></button><button data-album="Асық ойыны"><img src="assets/ig-assyk.webp" loading="lazy" alt="Асық ойынының көрінісі"><span>Асық ойыны</span></button></div></section>
+  <section id="about" class="about"><div class="wrap about-layout"><div class="about-mark"><img loading="lazy" src="assets/logo.webp" alt="DALA MURASY — Kazakh Cultural Heritage"></div>
+   <div><div class="eyebrow"><span class="short-rule"></span>Музей туралы</div><h2>Өткеннен жеткен мұра</h2><p>Тарих — халықтың жады, ал мәдени мұра — ұлттың болмысын танытатын құндылық.</p><p>DALA MURASY — қазақ халқының ғасырлар бойы қалыптасқан дәстүрлі мәдениетін, материалдық және рухани мұрасын цифрлық кеңістікте таныстыруға арналған электрондық музей.</p><p>Әрбір жәдігер — тарихтың бір бөлшегі. Әрбір дәстүр — ұрпақтан ұрпаққа жалғасқан мәдени мұра.</p><p class="note">Фотоальбомға @da1a.murasy парақшасындағы материалдар енгізілді. Зал мұқабалары мен кейбір иллюстрациялар жасанды интеллект көмегімен әзірленген. Карточкаларда әр суреттің дереккөзі көрсетілген.</p></div>
+  </div></section>
+</main>
+<footer><div class="wrap footer-inner"><a class="brand" href="#top">DALA MURASY</a><span>Өткеннен жеткен мұраны бүгінгі ұрпаққа таныту.</span><a class="classic-link" href="https://isalibek.github.io/dala-murasy/">Алдыңғы нұсқа</a></div></footer>
+<dialog id="exhibit" aria-labelledby="exhibit-title"><div id="exhibit-content"></div>
+<section id="kiiz-ui" class="yurt-section" hidden aria-labelledby="yurt-title">
+    
+    <h2 id="yurt-title" tabindex="-1">Киіз үй экспозициясы</h2>
+    <div class="yurt-layout"><div class="yurt-stage">
+      <svg class="yurt-scene" viewBox="-163 -119 326 263" tabindex="0" role="img" aria-label="Киіз үйдің бұрылатын үш өлшемді үлгісі. Бағыт пернелерімен бұрыңыз, бөлшекті төмендегі тізімнен де таңдауға болады.">
+        <defs><radialGradient id="ground-shadow"><stop offset="0" stop-color="#77684b" stop-opacity=".30"/><stop offset="1" stop-color="#77684b" stop-opacity="0"/></radialGradient></defs>
+        <ellipse cx="0" cy="78" rx="167" ry="49" fill="url(#ground-shadow)"/>
+        <g class="yurt-geometry"></g><g class="yurt-marker" pointer-events="none"><circle r="7" fill="#fff" stroke="#774b21" stroke-width="1.1"/><circle r="3.5" fill="#995421"/></g>
+      </svg>
+      <div class="yurt-camera" role="group" aria-label="Көріністі басқару">
+        <button type="button" data-camera="left" aria-label="Солға бұру" title="Солға бұру">↶</button><button type="button" data-camera="right" aria-label="Оңға бұру" title="Оңға бұру">↷</button><button type="button" data-camera="minus" aria-label="Кішірейту" title="Кішірейту">−</button><button type="button" data-camera="plus" aria-label="Үлкейту" title="Үлкейту">+</button><button type="button" data-camera="reset">Бастапқы ракурс</button>
+      </div>
+    </div><div class="yurt-panel">
+      <h3>Қабатты таңдаңыз</h3><div class="yurt-modes" role="group" aria-label="Үлгі қабаттары">
+        <button data-mode="outside">Сыртқы жабын</button><button data-mode="frame">Ағаш қаңқа</button><button data-mode="inside" aria-pressed="true">Ішкі көрініс</button><button data-mode="split">Қабатталған көрініс</button>
+      </div><p class="yurt-hint"></p>
+      <label class="yurt-label">Зат немесе құрылым бөлігі<select></select></label>
+      <div class="yurt-info" aria-live="polite"><h3 class="yurt-name"></h3><p class="yurt-description"></p></div>
+    </div></div>
+    <p class="yurt-caption">Үлгіні бұру үшін сүйреңіз. Бұл — киіз үй құрылысы мен ішкі жабдықтарының бір нұсқасын көрсететін оқу үлгісі. <a href="https://e-history.kz/media/scorm/333/400/text/text.htm" target="_blank" rel="noopener">Киіз үй құрылысы</a> · <a href="https://cultural.kz/en/signs-and-symbols-of-kazakh-art/the-yurt-as-a-semiotic-space/tor?ency=1970" target="_blank" rel="noopener">Төрдің орны</a></p>
+  </section>
+</dialog>
+<dialog id="search" aria-labelledby="search-title"><div class="search-head"><h2 id="search-title">Музейден іздеу</h2><button class="close" data-close aria-label="Жабу"><i data-icon="close"></i></button></div><label class="search-box"><i data-icon="search"></i><input id="query" type="search" aria-label="Тақырып немесе зал атауы" placeholder="Мысалы, домбыра, сәукеле…"></label><p class="result-count" role="status"></p><div id="results"></div></dialog>
+</body></html>
