@@ -53,6 +53,11 @@ $("#hall-grid").innerHTML=halls.map(h=>'<button class="hall-card" data-hall="'+h
 let currentHall=0,currentTopic=0;
 function openTopic(hallIndex,topicIndex=0){
   currentHall=hallIndex;currentTopic=topicIndex;
+  const viewer=$("#kiiz-ui");
+  const showYurt=hallIndex===0&&topicIndex===0;
+  exhibit.append(viewer);
+  viewer.hidden=!showYurt;
+  exhibit.classList.toggle("with-yurt",showYurt);
   const hall=halls[hallIndex],topic=hall.topics[topicIndex];
   const tabs=hall.topics.map((t,i)=>'<button data-topic="'+i+'" aria-pressed="'+(i===topicIndex)+'">'+t.name+'</button>').join("");
   const caption=topic.image?topic.alt:hall.alt;
@@ -64,16 +69,20 @@ function openTopic(hallIndex,topicIndex=0){
     const source=exhibit.querySelector(".source");
     if(!topic.source){source.href=postURL;source.innerHTML="DALA MURASY · Жарияланымды ашу"+icon("link")}
   }
-  if(hallIndex===0&&topicIndex===0){
-    const toModel=document.createElement("a");toModel.className="yurt-card-link";toModel.href="#kiiz-ui";toModel.textContent="Киіз үйді 3D зерттеу";
-    toModel.addEventListener("click",()=>{exhibit.close();document.getElementById("yurt-title").focus()});
-    exhibit.querySelector(".detail-copy").append(toModel);
-  }
+  if(showYurt)exhibit.querySelector(".detail-layout").before(viewer);
+  else clearYurtLink();
   if(search.open)search.close();
   if(!exhibit.open)exhibit.showModal();
   exhibit.scrollTop=0;
-  $("#exhibit-title").focus({preventScroll:true});
+  (showYurt?$("#yurt-title"):$("#exhibit-title")).focus({preventScroll:true});
 }
+function clearYurtLink(){
+  if(location.hash==="#kiiz-ui")history.replaceState(null,"",location.pathname+location.search+"#halls");
+}
+function openLinkedExhibit(){if(location.hash==="#kiiz-ui")openTopic(0,0)}
+window.addEventListener("hashchange",openLinkedExhibit);
+exhibit.addEventListener("close",clearYurtLink);
+openLinkedExhibit();
 $("#hall-grid").addEventListener("click",event=>{const b=event.target.closest("[data-hall]");if(b)openTopic(halls.findIndex(h=>h.id===b.dataset.hall))});
 $(".album-grid").addEventListener("click",event=>{
   const b=event.target.closest("[data-album]");if(!b)return;

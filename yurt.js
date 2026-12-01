@@ -156,13 +156,18 @@
   function project([x,y,z],lift=0){
     const horizontal=x*Math.cos(yaw)-z*Math.sin(yaw), depth=x*Math.sin(yaw)+z*Math.cos(yaw);
     const height=y+lift-(mode==="split"?2.12:1.13);
-    const scale=(mode==="split"?42:49)*zoom;
+    const scale=mode==="split"?42:49;
     return [horizontal*scale,(depth*Math.sin(pitch)-height*Math.cos(pitch))*scale,depth*Math.cos(pitch)+height*Math.sin(pitch)];
   }
   function draw(){
     pending=0;
+    const anchor=project(parts[selected][2],heightOffset(selected));
+    function camera(p,lift){
+      const [x,y,depth]=project(p,lift);
+      return [anchor[0]+(x-anchor[0])*zoom,anchor[1]+(y-anchor[1])*zoom,depth];
+    }
     rendered=faces.map(f=>{
-      const v=f.points.map(p=>project(p,f.shift));
+      const v=f.points.map(p=>camera(p,f.shift));
       let depth=v.reduce((sum,p)=>sum+p[2],0)/v.length;
       // The floor and its textiles are below all furniture.
       if(!f.id)depth-=20;
@@ -173,7 +178,7 @@
       const path="M"+v.map(p=>p[0].toFixed(2)+","+p[1].toFixed(2)).join("L")+(v.length>2?"Z":"");
       return '<path data-part="'+f.id+'" d="'+path+'" fill="'+f.color+'" stroke="'+(f.edge||f.color)+'" stroke-width="'+(f.width||.48)+'" stroke-linejoin="round" stroke-linecap="round"/>';
     }).join("");
-    const [mx,my]=project(parts[selected][2],heightOffset(selected));
+    const [mx,my]=anchor;
     marker.setAttribute("transform","translate("+mx+" "+my+")");
   }
   function queue(){if(!pending)pending=requestAnimationFrame(draw)}
@@ -191,8 +196,8 @@
   function action(key){
     if(key==="left")yaw-=.28;
     if(key==="right")yaw+=.28;
-    if(key==="plus")zoom=Math.min(1.55,zoom+.12);
-    if(key==="minus")zoom=Math.max(.7,zoom-.12);
+    if(key==="plus")zoom=Math.min(3,zoom*1.25);
+    if(key==="minus")zoom=Math.max(.7,zoom/1.25);
     if(key==="reset"){yaw=-.38;pitch=.55;zoom=1}
     queue();
   }
